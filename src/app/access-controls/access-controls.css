@@ -1,0 +1,106 @@
+:root{
+    --nav-height: 64px; /* match src/app/nav/nav.css top nav height */
+    --sidebar-width: 64px;
+    --blue: #0d6efd; /* primary blue */
+    --blue-hover: #0b5ed7;
+  }
+
+  /* Top nav placeholder */
+  .top-nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    background: #fff;
+    border-bottom: 1px solid #e6e6e6;
+    display:flex;
+    align-items:center;
+    padding: 0 16px;
+    z-index: 50;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .nav-inner{ font-weight:600; }
+
+  /* Left vertical sidebar fixed below the top nav */
+  .left-sidebar{
+    position: fixed !important;
+    top: calc(var(--nav-height, 64px)) !important;
+    left: 0 !important;
+    /* make sure it spans full viewport height below the top nav */
+    height: calc(100vh - var(--nav-height, 64px)) !important;
+    width: var(--sidebar-width) !important;
+    background: var(--blue) !important;
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 12px;
+    /* put above the top nav (nav uses z-index:1000) */
+    z-index: 1100 !important;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto;
+  }
+
+  /* when the sidebar is moved to body it should be clearly above other layers */
+  body > .left-sidebar {
+    z-index: 99999 !important;
+    position: fixed !important;
+    top: calc(var(--nav-height, 64px)) !important;
+    left: 0 !important;
+    height: calc(100vh - var(--nav-height, 64px)) !important;
+    width: var(--sidebar-width) !important;
+    background: var(--blue) !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    pointer-events: auto !important;
+  }
+
+  .icon-list{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width:100%;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-list li{
+    width: 44px;
+    height: 44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.12s ease;
+  }
+
+  .icon-list li:focus,
+  .icon-list li:hover{
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-2px);
+    outline: none;
+  }
+
+  .icon{
+    width: 22px;
+    height: 22px;
+    fill: #fff;
+    display:block;
+  }
+
+  /* Main content offset so it doesn't sit under the sidebar/top nav */
+  .content{
+    margin-top: var(--nav-height);
+    margin-left: var(--sidebar-width);
+    padding: 16px;
+  }
+
+  /* keyboard focus visible */
+  .icon-list li:focus{
+    box-shadow: 0 0 0 3px rgba(13,110,253,0.18);
+  }

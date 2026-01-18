@@ -1,0 +1,143 @@
+<!-- top horizontal nav -->
+<nav class="top-nav" role="navigation" aria-label="Top navigation">
+  <div class="container">
+    <div class="nav-left">
+      Logo
+    </div>
+
+    <div class="nav-center">
+      <select id="category-select" class="nav-select" aria-label="Category">
+        <option>Category</option>
+        <option>About</option>
+        <option>Admin</option>
+        <option>Access-controls</option>
+      </select>
+
+      <div class="search-wrap">
+        <input id="nav-search" type="search" placeholder="Search..." aria-label="Search" />
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Notifications">
+        <!-- bell -->
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2zm6-6V10c0-3.07-1.63-5.64-4.5-6.32V3a1.5 1.5 0 0 0-3 0v.68C7.63 4.36 6 6.92 6 10v6l-2 2v1h16v-1l-2-2z"/></svg>
+      </button>
+
+        <button class="icon-btn" aria-label="Login">
+        <!-- user/login icon -->
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.33 0-8 2.17-8 4.5V21h16v-2.5c0-2.33-3.67-4.5-8-4.5z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- left vertical blue sidebar -->
+<aside class="left-sidebar" aria-label="Left side navigation">
+  <ul class="icon-list" role="menu" aria-orientation="vertical">
+    <li role="menuitem" title="Add" aria-label="Add">
+      <button class="side-btn" type="button">Add</button>
+    </li>
+
+    <li role="menuitem" title="Settings" aria-label="Settings">
+      <button class="side-btn" type="button">Settings</button>
+    </li>
+
+    <li role="menuitem" title="Menu" aria-label="Menu">
+      <button class="side-btn" type="button">Menu</button>
+    </li>
+
+    <li role="menuitem" title="Open" aria-label="Open">
+      <button class="side-btn" type="button">Open</button>
+    </li>
+
+    <li role="menuitem" title="Role" aria-label="Role">
+      <button class="side-btn" type="button">Role</button>
+    </li>
+
+    <li role="menuitem" title="Search" aria-label="Search">
+      <button class="side-btn" type="button">Search</button>
+    </li>
+  </ul>
+</aside>
+
+<!-- main area: controls grid + results table -->
+<main class="content" role="main" aria-live="polite">
+  <!-- controls grid -->
+  <section class="controls-grid" aria-label="Search and filters">
+    <div class="field">
+      <label for="role-select">Role</label>
+      <select id="role-select" #roleSelect>
+        <option value="Read">Role A</option>
+        <option value="Write">Role B</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="ac-type">Access control type</label>
+      <input id="ac-type" #acTypeInput type="search" placeholder="Type to search..." />
+    </div>
+
+    <div class="field">
+      <label for="case-category">Case category</label>
+      <select id="case-category" #caseCategorySelect multiple size="1" aria-multiselectable="true">
+        <option value="Cat 1" selected>Cat 1</option>
+        <option value="Cat 2">Cat 2</option>
+        <option value="Cat 3">Cat 3</option>
+      </select>
+    </div>
+
+    <div class="field field-full">
+      <label for="case-sub">Case sub category</label>
+      <select id="case-sub" #caseSubSelect multiple size="1" aria-multiselectable="true">
+        <option value="Sub 1" selected>Sub 1</option>
+        <option value="Sub 2">Sub 2</option>
+        <option value="Sub 3">Sub 3</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" (click)="onClear()">Clear</button>
+      <button type="button" class="btn btn-primary" (click)="onSearch(roleSelect, acTypeInput, caseCategorySelect, caseSubSelect)">Search</button>
+    </div>
+  </section>
+
+  <!-- results table -->
+  <section class="results-grid" aria-label="Access control results">
+    <h2>Access Control</h2>
+    <div class="table-wrap">
+      <table class="access-table" aria-describedby="access-desc">
+        <caption id="access-desc" class="sr-only">Results for access control search</caption>
+        <thead>
+          <tr>
+            <th>Case category</th>
+            <th>Case sub category</th>
+            <th>Field name</th>
+            <th>Access type</th>
+            <th>Masking preview</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="rows.length === 0" class="no-results">
+            <td colspan="6">No results. Use the search to populate the table.</td>
+          </tr>
+
+          <tr *ngFor="let r of rows; let i = index">
+            <td>{{ r.caseCategory }}</td>
+            <td>{{ r.caseSub }}</td>
+            <td>{{ r.fieldName }}</td>
+            <td>{{ r.accessType }}</td>
+            <td><span class="mask-preview">{{ r.maskPreview }}</span></td>
+            <td class="row-actions">
+              <button class="btn btn-edit" (click)="onEdit(i)">Edit</button>
+              <button class="btn btn-delete" (click)="onDelete(i)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

@@ -1,1 +1,23 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* keep room for fixed top nav + sidebar and ensure moved aside is visible */
+:root{
+  --nav-height: 64px;
+  --sidebar-width: 64px;
+}
+
+body {
+  padding-top: var(--nav-height);
+  padding-left: var(--sidebar-width);
+}
+
+/* when the aside is appended to body make it unambiguously visible above stacking contexts */
+body > .left-sidebar,
+body > .left-sidebar.left-sidebar--body {
+  position: fixed !important;
+  top: var(--nav-height) !important;
+  left: 0 !important;
+  height: calc(100vh - var(--nav-height)) !important;
+  width: var(--sidebar-width) !important;
+  z-index: 13000 !important;
+}

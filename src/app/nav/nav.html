@@ -1,0 +1,43 @@
+<nav class="top-nav" role="navigation" aria-label="Top navigation">
+  <div class="container">
+    <div class="nav-left" aria-hidden="false">
+        <a class="logo" href="#" aria-label="Homepage">Logo</a>
+    </div>
+
+    <div class="nav-center">
+        <label class="sr-only" for="category-select">Category</label>
+        <select id="category-select" class="nav-select" aria-label="Category">
+        <option value="books">Category</option>
+        <option value="electronics">About</option>
+        <option value="clothing">Admin</option>
+        <option value="home">Access-controls</option>
+        </select>
+
+      <form class="search-group" role="search" onsubmit="return false;">
+        <label class="sr-only" for="nav-search">Search</label>
+        <input id="nav-search" type="search" placeholder="Search..." aria-label="Search" />
+        <button type="submit" aria-label="Submit search">
+          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+            <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.79L20 20.49 21.49 19l-5.99-5zM10.5 15a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="nav-right">
+            <button class="icon-btn" aria-label="Notifications">
+        <!-- bell icon -->
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path d="M12 22a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2zm6-6V10c0-3.07-1.63-5.64-4.5-6.32V3a1.5 1.5 0 0 0-3 0v.68C7.63 4.36 6 6.92 6 10v6l-2 2v1h16v-1l-2-2z"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" aria-label="Login">
+        <!-- user/login icon -->
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.33 0-8 2.17-8 4.5V21h16v-2.5c0-2.33-3.67-4.5-8-4.5z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>

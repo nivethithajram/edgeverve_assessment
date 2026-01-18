@@ -1,0 +1,274 @@
+:root{
+  --nav-height: 64px;
+  --sidebar-width: 64px;
+  --blue: #0d6efd;
+  --sidebar-hover: rgba(255,255,255,0.12);
+  --gap: 12px;
+}
+
+/* top nav */
+.top-nav{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  z-index: 1100;
+}
+.top-nav .container{
+  max-width: 1400px;
+  margin: 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 16px;
+  height: 100%;
+  box-sizing: border-box;
+}
+.logo{ font-weight:700; }
+.nav-center{ display:flex; align-items:center; gap:8px; flex:1; justify-content:center; }
+.nav-select{ height:36px; padding:4px 8px; border-radius:6px; }
+.search-wrap input{ height:36px; padding:4px 8px; border-radius:6px; }
+
+/* nav right */
+.nav-right{ display:flex; align-items:center; gap:8px; }
+.icon-btn{ width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; background:transparent; border:0; }
+.login-btn{ padding:6px 10px; border-radius:6px; }
+
+/* left sidebar */
+.left-sidebar{
+  position: fixed;
+  top: calc(var(--nav-height));
+  left: 0;
+  width: var(--sidebar-width);
+  height: calc(100vh - var(--nav-height));
+  background: var(--blue);
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding-top:12px;
+  z-index: 1001; /* sits below top-nav but visible */
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+
+/* icons */
+.icon-list{ list-style:none; margin:0; padding:0; width:100%; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.icon-list li{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer; transition:transform .12s ease, background .16s ease; }
+.icon-list li:hover, .icon-list li:focus{ background: var(--sidebar-hover); transform: translateY(-2px); outline:none; }
+.icon{ width:22px; height:22px; fill:#fff; }
+
+/* text buttons in the left sidebar (replaces svg icons) */
+.icon-list .side-btn{
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:transparent;
+  color:#fff;
+  border:0;
+  cursor:pointer;
+  font-weight:600;
+  font-size:13px;
+  padding:0 6px;
+  text-align:center;
+  line-height:1;
+  transition: transform .12s ease, background .16s ease;
+}
+
+.icon-list .side-btn:hover,
+.icon-list .side-btn:focus{
+  background: var(--sidebar-hover);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* ensure keyboard focus ring is visible */
+.icon-list .side-btn:focus{
+  box-shadow: 0 0 0 3px rgba(13,110,253,0.18);
+}
+
+/* optional: hide original .icon svg if still present */
+.icon-list svg.icon{ display:none; }
+
+/* main content offset so it doesn't sit under fixed nav/sidebar */
+.content{
+  margin-top: var(--nav-height);
+  margin-left: var(--sidebar-width);
+  padding: 20px;
+  max-width: 1200px;
+}
+
+/* controls grid: three inputs on first row, fourth input on second row;
+   actions column on the right (buttons placed in second row, right corner) */
+.controls-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 200px; /* last column reserved for actions */
+  grid-template-rows: auto auto auto; /* allow a row for buttons below inputs */
+  gap: var(--gap);
+  padding: 16px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+  align-items: start;
+}
+
+/* make all input controls full width and same height */
+.controls-grid .field input,
+.controls-grid .field select,
+.controls-grid .field .search-wrap input,
+.controls-grid select[multiple] {
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+/* ensure the multi-select looks like single-row control */
+.controls-grid select[multiple][size="1"] {
+  max-height: 40px;
+  overflow: auto;
+}
+
+/* place the full-width (fourth) field on second row spanning first 3 columns */
+.field-full{
+  grid-column: 1 / 4;
+  grid-row: 2;
+}
+
+/* actions now sit below the fields and aligned right */
+.actions{
+  grid-column: 1 / 5; /* span all columns */
+  grid-row: 3;        /* below the inputs */
+  justify-self: end;  /* align to right corner */
+  align-self: start;
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+/* make action buttons fixed size */
+.actions .btn{
+  min-width: 110px;
+}
+
+/* results table container */
+.results-grid{
+  margin-top: 18px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+}
+
+/* make table horizontally scrollable on small viewports */
+.results-grid .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* main table styles */
+.access-table{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px; /* allows horizontal scroll on narrow screens */
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+/* header */
+.access-table thead th{
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #111827;
+  background: linear-gradient(180deg, #fbfdff, #f6f9ff);
+  border-bottom: 2px solid rgba(0,0,0,0.06);
+  position: sticky;
+  top: calc(var(--nav-height, 64px) + 12px); /* keeps header visible under top nav */
+  z-index: 5;
+}
+
+/* body rows */
+.access-table tbody tr{
+  transition: background .12s ease, transform .08s ease;
+}
+.access-table tbody tr:nth-child(even){ background: #fbfbfd; }
+.access-table tbody tr:hover{ background: rgba(13,110,253,0.03); transform: translateY(-1px); }
+
+/* cells */
+.access-table td{
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  vertical-align: middle;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+/* masking preview styling (small monospace preview) */
+.access-table td .mask-preview{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Segoe UI Mono", monospace;
+  font-size: 0.9rem;
+  color: #0b5ed7;
+  background: rgba(11,94,215,0.06);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/* actions column: buttons */
+.access-table td .row-actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  justify-content:flex-start;
+}
+.access-table td .row-actions .btn{
+  padding:6px 10px;
+  border-radius:6px;
+  border:1px solid rgba(0,0,0,0.08);
+  background:#fff;
+  cursor:pointer;
+  font-size:0.9rem;
+}
+.access-table td .row-actions .btn-edit{
+  color: var(--blue);
+  border-color: rgba(13,110,253,0.12);
+}
+.access-table td .row-actions .btn-delete{
+  color: #c62828;
+  border-color: rgba(198,40,40,0.08);
+}
+
+/* no-results row */
+.access-table .no-results td{
+  text-align:center;
+  color: #6b7280;
+  padding: 28px;
+  background: transparent;
+  border-bottom: none;
+}
+
+/* responsive adjustments */
+@media (max-width: 920px){
+  .controls-grid{
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, auto);
+  }
+  .field-full{ grid-column: 1; grid-row: 4; }
+  .actions{ grid-column: 1; grid-row: 5; justify-self: start; }
+  .access-table thead th{ font-size: 0.9rem; padding:10px; }
+  .access-table td{ padding: 8px; font-size: 0.9rem; }
+  .access-table{ min-width: 560px; }
+}
+
